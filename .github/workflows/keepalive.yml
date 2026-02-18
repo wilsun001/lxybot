@@ -1,0 +1,13 @@
+name: HF Spaces Keepalive
+
+on:
+  schedule:
+    - cron: '*/25 * * * *'
+  workflow_dispatch:
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping HF Space
+        run: curl -I https://wilsun001-lxybot.hf.space
